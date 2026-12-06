@@ -11,6 +11,12 @@ npm test         # 97 engine tests
 npm run build    # static site in dist/ (works on any static host; hash routing, relative paths)
 ```
 
+## Live
+
+https://furious-taro.github.io/neurox/ — repo `furious-taro/neurox`. Source is on `main`; the
+site is the built `dist/` folder pushed to the `gh-pages` branch. To update: `npm run build`,
+then force-push the contents of `dist/` (plus an empty `.nojekyll`) to `gh-pages`.
+
 ## Layout
 
 - `src/engine/` — pure logic, no UI
@@ -43,7 +49,6 @@ npm run build    # static site in dist/ (works on any static host; hash routing,
 
 ## Not done
 
-- Not deployed anywhere yet (local only).
 - No cloud accounts. Cross-device use is by backup export/import in Settings. Real sign-in
   would need a backend service (e.g. Supabase) to be created first.
 - Passing runs of each timed/memory task were not played by hand to the end (failing and
