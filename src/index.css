@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --color-bg: #06070a;
+  --color-s1: #0b0d12;
+  --color-s2: #10131a;
+  --color-s3: #171b24;
+  --color-s4: #212633;
+  --color-line: #ffffff14;
+  --color-line2: #ffffff24;
+  --color-fg: #eceef3;
+  --color-mut: #9aa1b0;
+  --color-dim: #737a8a;
+  --color-brand: #5b8cff;
+  --color-brand2: #8b5cf6;
+  --color-ok: #34d399;
+  --color-bad: #f0527a;
+  --color-warn: #f5a524;
+
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade: fade 0.25s ease both;
+  --animate-pop: pop 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-pulse-ring: pulse-ring 2.2s ease-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(91 140 255 / 0.45); }
+    100% { box-shadow: 0 0 0 14px rgb(91 140 255 / 0); }
+  }
+}
+
+html {
+  font-size: 16px;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+html[data-text='0'] { font-size: 14.5px; }
+html[data-text='2'] { font-size: 18px; }
+html[data-text='3'] { font-size: 20px; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgb(91 140 255 / 0.07), transparent 60%),
+    radial-gradient(700px 420px at -5% 0%, rgb(139 92 246 / 0.06), transparent 60%),
+    var(--color-bg);
+  background-attachment: fixed;
+}
+
+button { cursor: pointer; font: inherit; color: inherit; }
+button:disabled { cursor: not-allowed; }
+input, textarea, select { font: inherit; color: inherit; }
+::selection { background: rgb(91 140 255 / 0.35); }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+.card {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.025), rgb(255 255 255 / 0.008)), var(--color-s1);
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+}
+.grad-text {
+  background: linear-gradient(92deg, #8fb2ff 0%, #b79bff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hairline { background: linear-gradient(90deg, transparent, var(--color-line2), transparent); height: 1px; }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-s4) transparent; }
+
+/* Reduced motion: honour the system setting unless the user chose "full"; always honour "reduced". */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *:not(.timer), html:not([data-motion='full']) *::before, html:not([data-motion='full']) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-motion='reduced'] *:not(.timer), html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (forced-colors: active) {
+  .card { border: 1px solid CanvasText; }
+}
